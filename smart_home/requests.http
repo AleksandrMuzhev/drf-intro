@@ -1,0 +1,43 @@
+### Создание датчика
+POST http://localhost:8000/api/sensors/
+Content-Type: application/json
+
+{
+  "name": "ESP32",
+  "description": "Датчик на кухне за холодильником"
+}
+
+### Получение списка датчиков
+GET http://localhost:8000/api/sensors/
+Content-Type: application/json
+
+### Обновление датчика
+PATCH http://localhost:8000/api/sensors/1/
+Content-Type: application/json
+
+{
+  "description": "Перенес датчик на балкон"
+}
+
+### Добавление измерения
+POST http://localhost:8000/api/measurements/
+Content-Type: application/json
+
+{
+  "sensor": 1,
+  "temperature": 22.3
+}
+
+### Получение информации по датчику
+GET http://localhost:8000/api/sensors/1/
+Content-Type: application/json
+
+### Добавление измерения с изображением
+POST http://localhost:8000/api/measurements/
+Content-Type: multipart/form-data
+
+{
+  "sensor": 1,
+  "temperature": 22.3,
+  "image": [файл изображения]
+}
